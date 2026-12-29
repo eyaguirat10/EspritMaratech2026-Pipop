@@ -1,42 +1,90 @@
 # Omnia
 
-A platform for a Tunisian charity: it shows which families need help first, explains why, and plans the visits. Made by the Pipop team at Esprit Maratech 2026.
+A platform for a Tunisian charity: it shows which families need help first, plans the visits and keeps track of the aid given. Made by the Pipop team at Esprit Maratech 2026.
 
-![Families sorted by priority, with the reasons for the score](docs/screenshots/families.png)
+![The admin dashboard](docs/screenshots/dashboard.png)
 
-## Try it
+**Made with** Vue 3, Vuetify, NestJS, PostgreSQL, FastAPI, EasyOCR, VGG-Face and MediaPipe.
 
-Download the repository and open `demo/index.html` in a browser. There is nothing to install. All families and scores are invented.
+The families, volunteers and amounts in these screenshots are invented.
 
-![The visits of the week](docs/screenshots/visits.png)
+## The admin side
 
-## The idea
+Every family gets a score out of 100, and the list puts the most urgent ones first.
 
-- **Priority score** from money, health and social situation, so help goes where it matters most.
-- **Easy to use for everyone,** with a voice assistant, strong contrast and sign-in by face.
-- **Medical prescriptions** read by OCR and kept in one place.
-- **Dashboard** for the people who manage the association and the field teams.
+![Families sorted by score](docs/screenshots/families.png)
 
-## The platform
+| Part of the score | Points | What counts |
+|---|---|---|
+| Money | 40 | Income for the size of the family, work situation |
+| Health | 30 | Medical visits, medication, disability |
+| Social situation | 20 | Housing and living conditions |
+| Urgency | 10 | Time since the last aid |
 
-| Part | Technology |
+The score follows fixed rules written in `ml-service/models/vulnerability_scorer.py`, so it can always be explained. From 80 points a family is marked as critical.
+
+The map shows where the needs are, by governorate.
+
+![Map of the families](docs/screenshots/map.png)
+
+| Planning the visits | Reports, with PDF export |
 |---|---|
-| Public site and admin dashboard | Vue 3 |
-| API | NestJS, PostgreSQL |
-| Scoring, OCR and face recognition | FastAPI, EasyOCR, VGG-Face |
+| ![Planning](docs/screenshots/planning.png) | ![Reports](docs/screenshots/reports.png) |
 
-## What is in this repository
+## The public site
 
-| Path | What it is |
+![Home page](docs/screenshots/home.png)
+
+It is made to be usable by everyone: a voice assistant reads the pages aloud, and the page can be moved with hand gestures in front of the camera. Members can sign in with their face and scan a medical prescription to keep its text.
+
+| Prescription scanner | Sign in, by password or by face |
 |---|---|
-| `demo/` | The demo page above |
-| `frontend/frontoffice/` | Starting point of the public site, from the Charifit template by Colorlib |
-| `frontend/backoffice/` | Starting point of the dashboard, from the Spike Vue template |
+| ![Prescription scanner](docs/screenshots/prescriptions.png) | ![Sign in](docs/screenshots/login.png) |
 
-The API and the scoring service are not in this repository. To run the dashboard starting point:
+## Run it
+
+You need Node.js 18 or later, Python 3.9 or later and PostgreSQL. Copy each `.env.example` to `.env` and fill it in first.
 
 ```bash
+# API, on http://localhost:3000
+cd backend/omnia-backend
+npm install
+npm run start:dev
+
+# Scoring, prescriptions and faces, on http://localhost:8001
+cd ml-service
+pip install -r requirements.txt
+python main.py
+
+# Admin side, on http://localhost:5173/spike-vue-free/
 cd frontend/backoffice
 npm install --legacy-peer-deps
 npm run dev
+
+# Public site, on http://localhost:5174
+cd frontend/frontoffice
+npm install
+npm run dev -- --port 5174
 ```
+
+`docker-compose.yml` describes the database, the API and the scoring service together.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `frontend/frontoffice/` | The public site |
+| `frontend/backoffice/` | The admin side |
+| `backend/omnia-backend/` | The API |
+| `ml-service/` | Scoring, prescription reading and face recognition |
+| `TECHNICAL-IMPLEMENTATION.md` | How the parts work together |
+
+## Limits
+
+- Built during a competition. Some pages of the public site still have placeholder pictures.
+- On the dashboard, the volunteer engagement (64%) and the aid validation (92%) are fixed example numbers.
+- Faces and prescriptions are sensitive data. A real use would need clear consent and secure storage.
+
+## Team
+
+Made by the Pipop team. The original repository is [Amzilynn/EspritMaratech2026-Pipop](https://github.com/Amzilynn/EspritMaratech2026-Pipop). The two sites started from the Charifit template by Colorlib and the Spike Vue template.

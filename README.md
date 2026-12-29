@@ -17,8 +17,8 @@ Every family gets a score out of 100, and the list puts the most urgent ones fir
 | Part of the score | Points | What counts |
 |---|---|---|
 | Money | 40 | Income for the size of the family, work situation |
-| Health | 30 | Medical visits, medication, disability |
-| Social situation | 20 | Housing and living conditions |
+| Health | 30 | Medical visits, medication, illness, relatives who need care |
+| Social situation | 20 | Housing, displacement, elderly or disabled people and children at home |
 | Urgency | 10 | Time since the last aid |
 
 The score follows fixed rules written in `ml-service/models/vulnerability_scorer.py`, so it can always be explained. From 80 points a family is marked as critical.

@@ -1,72 +1,42 @@
-# Association Omnia - Humanitarian Intelligence Platform
+# Omnia
 
-Omnia is a modern, full-stack platform designed for a Tunisian humanitarian association. It aims to bridge the gap between financial support and moral assistance for underprivileged families, the elderly, and people with reduced mobility.
+A platform for a Tunisian charity: it shows which families need help first, explains why, and plans the visits. Made by the Pipop team at Esprit Maratech 2026.
 
-##  Project Architecture
+![Families sorted by priority, with the reasons for the score](docs/screenshots/families.png)
 
-The platform is built using a modern microservice-style architecture:
+## Try it
 
-### 1. Frontend (Vue.js 3)
-*   **Front Office**: A high-contrast, ultra-accessible public website for members and donors. Integrated with a custom AI Voice Assistant (TTS) and biometric Face ID login.
-*   **Back Office (Admin Dashboard)**: A powerful interface for administrators and field managers to track beneficiaries, visits, and aid distribution.
+Download the repository and open `demo/index.html` in a browser. There is nothing to install. All families and scores are invented.
 
-### 2.  Backend (NestJS)
-*   Built with **TypeScript** and **Node.js**.
-*   **Database**: PostgreSQL with TypeORM for robust data management.
-*   **Authentication**: Multi-modal (JWT + Biometric Face ID integration).
-*   **Integration**: Connects directly with the ML service for intelligent scoring and OCR.
+![The visits of the week](docs/screenshots/visits.png)
 
-### 3.  ML Service (FastAPI)
-*   **Vulnerability Scoring**: Custom algorithm to prioritize aid based on economic, health, and social factors.
-*   **OCR Scanner**: Medical prescription extraction using EasyOCR.
-*   **Face Recognition**: Biometric identity verification using VGG-Face models.
+## The idea
 
-##  Key Features
+- **Priority score** from money, health and social situation, so help goes where it matters most.
+- **Easy to use for everyone,** with a voice assistant, strong contrast and sign-in by face.
+- **Medical prescriptions** read by OCR and kept in one place.
+- **Dashboard** for the people who manage the association and the field teams.
 
-*   ** Accessibility First**: Built to WCAG standards with a built-in Voice Assistant that provides spoken descriptions and visual feedback (pulsing animations).
-*   ** Medical OCR**: Users can scan their medical prescriptions; the system automatically extracts the text and maintains a digital history.
-*   ** Biometric Face ID**: Register and log in using your face. The ML service handles 2622-dimension vector matching for high accuracy.
-*   ** Predictive Dashboard**: Administrators can see future needs and potential crises before they happen using AI-driven insights.
-*   ** Modern Design**: A premium "Omnia Design System" with consistent styling, smooth animations, and a focus on visual excellence.
+## The platform
 
-##  Getting Started
+| Part | Technology |
+|---|---|
+| Public site and admin dashboard | Vue 3 |
+| API | NestJS, PostgreSQL |
+| Scoring, OCR and face recognition | FastAPI, EasyOCR, VGG-Face |
 
-### Prerequisites
-*   Node.js (v18+)
-*   Python (3.9+)
-*   PostgreSQL
-*   npm / yarn
+## What is in this repository
 
-### Running the Project
+| Path | What it is |
+|---|---|
+| `demo/` | The demo page above |
+| `frontend/frontoffice/` | Starting point of the public site, from the Charifit template by Colorlib |
+| `frontend/backoffice/` | Starting point of the dashboard, from the Spike Vue template |
 
-#### 1. Backend
-```bash
-cd backend/omnia-backend
-npm install
-npm run start:dev
-```
+The API and the scoring service are not in this repository. To run the dashboard starting point:
 
-
-#### 2. ML Service
-```bash
-cd ml-service
-pip install -r requirements.txt
-python main.py
-```
-
-
-#### 3. Front Office
-```bash
-cd frontend/frontoffice
-npm install
-npm run dev
-```
-
-
-#### 4. Back Office
 ```bash
 cd frontend/backoffice
-npm install
+npm install --legacy-peer-deps
 npm run dev
 ```
-
